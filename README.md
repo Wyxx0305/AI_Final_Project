@@ -4,6 +4,46 @@ A model trained on PlantVillage (single leaves, plain background, controlled lig
 is tested on PlantDoc (real field photos). We measure how much accuracy is lost,
 find out why, and compare cheap ways to recover it.
 
+## Results at a glance
+
+All numbers are field (PlantDoc) accuracy, mean ± std over 3 seeds, ResNet-18,
+27 shared classes. Full tables: [outputs/figures/tables.md](outputs/figures/tables.md).
+
+**1. The gap.** 99.6% on lab test images, 18.5% on field photos (chance: 3.7%).
+
+![lab vs field](outputs/figures/fig1_gap.png)
+
+**2. Lab-side fixes barely help.** Training without background (19.4%), without
+colour (7.8%) or with strong augmentation (19.8%) leaves the field gap almost
+unchanged, even though strong augmentation makes the model robust to grayscale
+images (52% -> 91%).
+
+![train vs test condition](outputs/figures/fig2_cross_test.png)
+
+**3. Framing is a minor cause.** On the same photos, cutting out single leaves
+raises the baseline only from 18.6% to 21.1%: field leaves themselves look
+different. With framing matched, strong augmentation does help (28.6%, 32.3%
+when all leaf crops of a photo are averaged).
+
+![whole photo vs leaf crops](outputs/figures/fig4_leaf_crops.png)
+
+**4. A few real field images help most.** 5 labelled field images per class give
+36–38%, 20 give 51–53% (all layers fine-tuned). PlantVillage pre-training beats
+ImageNet-only only at 5 images per class; from 10 on they are equal.
+
+![few-shot fine-tuning](outputs/figures/fig3_fewshot.png)
+
+**Checks.** Few-shot images and test images never overlap; a perceptual-hash
+search found 20 near-duplicate test images, and dropping them changes no result
+by more than 0.13 points. The PlantVillage vs ImageNet comparison uses the same
+learning rate (`run_exp3_lr.sh`).
+
+**Where to find more**
+- Grad-CAM heatmaps: `outputs/runs/<run>/gradcam/` (e.g. [baseline, field photos](outputs/runs/baseline_color_s0/gradcam/plantdoc_examples.png))
+- Confusion matrices: `outputs/runs/<run>/confusion_*.png` (e.g. [baseline on PlantDoc](outputs/runs/baseline_color_s0/confusion_plantdoc.png))
+- Every run's numbers: [outputs/results.csv](outputs/results.csv), `outputs/runs/<run>/summary.json`
+- Near-duplicate examples: [outputs/figures/near_duplicate_pairs.png](outputs/figures/near_duplicate_pairs.png)
+
 ## Project layout
 
 ```
