@@ -1,0 +1,18 @@
+{
+  "name": "strong_aug_s0",
+  "arch": "resnet18",
+  "variant": "color",
+  "aug": "strong",
+  "init": null,
+  "fewshot": null,
+  "freeze_backbone": false,
+  "epochs": 3,
+  "batch_size": 64,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "seed": 0,
+  "workers": 8,
+  "max_per_class": null,
+  "device": "cuda",
+  "n_train": 29484
+}

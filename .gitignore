@@ -1,0 +1,13 @@
+# datasets (download with scripts/download_data.sh); keep the split files
+data/*
+!data/splits/
+
+# large or machine-specific outputs
+*.pt
+outputs/runs/*/predictions_plantvillage_test.csv
+outputs/logs/
+
+.venv/
+__pycache__/
+.idea/
+.DS_Store

@@ -1,0 +1,69 @@
+kind,distance,same_label,path_a,path_b
+pool-test,5,True,PlantDoc-Dataset/train/Apple leaf/depositphotos_55202179-stock-photo-green-apple-with-leaf-and.jpg,PlantDoc-Dataset/train/Apple leaf/green-apple-leaf-slice-isolated-white-ripe-background-clipping-path-45471482.jpg
+pool-test,1,True,PlantDoc-Dataset/train/grape leaf black rot/image66.jpg,PlantDoc-Dataset/train/grape leaf black rot/muscals2.jpg
+pool-test,5,True,PlantDoc-Dataset/train/Peach leaf/fresh-peach-fruits-green-leaves-15654533.jpg,PlantDoc-Dataset/train/Peach leaf/stock-photo-fresh-peach-fruits-with-green-leaves-isolated-on-white-background-59305621.jpg
+pool-test,0,True,PlantDoc-Dataset/train/Bell_pepper leaf spot/peppers_bacterial_spot_zoom.jpg,PlantDoc-Dataset/train/Bell_pepper leaf spot/green-pepper-plant-diseases-bacterial-spot-on-pepper-plant-green-pepper-plant-diseases-photos.jpg
+pool-test,0,False,PlantDoc-Dataset/train/Potato leaf early blight/36-early-blight-concentric-rings.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/EBTomato.jpg
+pool-test,0,False,PlantDoc-Dataset/train/Potato leaf early blight/36-early-blight-concentric-rings.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/tomatoblight.jpg
+pool-test,0,False,PlantDoc-Dataset/train/Potato leaf early blight/backus-045-potato-blight.jpg,PlantDoc-Dataset/train/Tomato leaf late blight/a7710b5901ba1f8e9759ef7576cd9f09.jpg
+pool-test,5,False,PlantDoc-Dataset/train/Potato leaf early blight/early-blight-potatoes.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/ebleafb.jpg
+pool-test,0,True,PlantDoc-Dataset/train/Raspberry leaf/Raspberry-Suckers1.jpg,PlantDoc-Dataset/train/Raspberry leaf/579a1aa0c6b3fd0354d1a6b57a40ac42--red-raspberry-medicinal-plants.jpg
+pool-test,5,True,PlantDoc-Dataset/train/Soyabean leaf/fresh-soy-leaves-white-46020567.jpg,PlantDoc-Dataset/train/Soyabean leaf/stock-photo-fresh-soy-leaves-isolated-on-white-224197243.jpg
+pool-test,0,False,PlantDoc-Dataset/train/Tomato leaf late blight/symptoms_of_late_blight_0.jpg,PlantDoc-Dataset/train/Potato leaf late blight/Jessore-potato-late-blight-8-2h2fdkl.jpg
+pool-test,1,False,PlantDoc-Dataset/train/Tomato leaf late blight/tomato_late-blight_04_zoom.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/p1020084s.jpg
+pool-test,0,False,PlantDoc-Dataset/train/Tomato leaf late blight/Pest2369.jpg,PlantDoc-Dataset/train/Potato leaf early blight/Early-Blight-Leaves-56a348bf3df78cf7727cb35e.jpg
+pool-test,1,False,PlantDoc-Dataset/train/Tomato leaf late blight/tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg,PlantDoc-Dataset/train/Potato leaf early blight/5816740026_d42ef24413_Phytophthora-Infestans.jpg
+pool-test,0,False,PlantDoc-Dataset/train/Tomato leaf late blight/IMG_5813.jpg,PlantDoc-Dataset/train/Potato leaf late blight/IMG_5813-1024x768.jpg
+pool-test,0,False,PlantDoc-Dataset/train/Tomato Septoria leaf spot/tomato-blight-treatment-blight.jpg,PlantDoc-Dataset/train/Bell_pepper leaf spot/Septoria-leaf-spot.jpg
+pool-test,0,True,PlantDoc-Dataset/train/Tomato Septoria leaf spot/xgray-leaf-spot.jpg.pagespeed.ic.ltF8KfKtQ1.jpg,PlantDoc-Dataset/train/Tomato Septoria leaf spot/gray-leaf-spot.jpg
+pool-test,2,False,PlantDoc-Dataset/train/Tomato Septoria leaf spot/Sept9-300x225.jpg,PlantDoc-Dataset/train/Tomato leaf bacterial spot/FS547-4-big.jpg
+pool-test,0,True,PlantDoc-Dataset/train/Tomato leaf yellow virus/tomato-plant-virus-tomato-yellow-leaf-curl-virus-tomato-plant-disease-mosaic-virus.jpg,PlantDoc-Dataset/train/Tomato leaf yellow virus/TYLCVDFerrinlr.jpg
+pool-test,0,False,PlantDoc-Dataset/train/Tomato leaf mosaic virus/ab40cce958c60d8b6e0ec2e4fdb8f526.jpg,PlantDoc-Dataset/train/Tomato leaf yellow virus/Tomato2.jpg
+test-test,6,True,PlantDoc-Dataset/train/Apple leaf/4633813-sweet-apple-with-leaf.jpg,PlantDoc-Dataset/train/Apple leaf/stock-photo-sweet-apple-with-leaf-111143150.jpg
+test-test,1,False,PlantDoc-Dataset/train/Corn Gray leaf spot/gls99-anamosa.jpg,PlantDoc-Dataset/train/Corn leaf blight/gls99-anamosa-400x334.jpg
+test-test,0,True,PlantDoc-Dataset/train/Corn rust leaf/Corn-Common-Rust.jpg,PlantDoc-Dataset/train/Corn rust leaf/Corn-Common-Rust-300x225.jpg
+test-test,3,True,PlantDoc-Dataset/train/Corn leaf blight/corn-short-backlit-Xanth-lesions-halos-f2-.jpg,PlantDoc-Dataset/train/Corn leaf blight/corn-short-backlit-Xanth-lesions-halos-f2.jpg
+test-test,0,True,PlantDoc-Dataset/train/Corn leaf blight/28430_web.jpg,PlantDoc-Dataset/train/Corn leaf blight/28430_rel.jpg
+test-test,0,True,PlantDoc-Dataset/train/Corn leaf blight/bacterial-corn-1.jpg,PlantDoc-Dataset/train/Corn leaf blight/bacterial-corn-300x300.jpg
+test-test,2,True,PlantDoc-Dataset/train/Corn leaf blight/corn_gray_leaf_spot.jpg,PlantDoc-Dataset/train/Corn leaf blight/Corn-gray-leaf-spot-8-14-15-F1.jpg
+test-test,0,True,PlantDoc-Dataset/train/Corn leaf blight/Northern-corn-leaf-blight-NM-F2.jpg,PlantDoc-Dataset/train/Corn leaf blight/Figure-2-.jpg
+test-test,1,True,PlantDoc-Dataset/train/Corn leaf blight/Northern-Corn-Leaf-Blight.ashx.jpg,PlantDoc-Dataset/train/Corn leaf blight/agriculture-crop-disease-northern-corn-leaf-blight-fungus-exserohilum-FRA00E.jpg
+test-test,4,True,PlantDoc-Dataset/train/Peach leaf/peach-with-leaf-isolated-on-white-picture-id466696757.jpg,PlantDoc-Dataset/train/Peach leaf/stock-photo-peach-with-leaf-isolated-on-white-168119267.jpg
+test-test,0,True,PlantDoc-Dataset/train/Bell_pepper leaf spot/image_1500x1500%253E.jpeg?1467983528.jpg,PlantDoc-Dataset/train/Bell_pepper leaf spot/image_original.jpeg?1472603886.jpg
+test-test,0,False,PlantDoc-Dataset/train/Potato leaf early blight/Blght.jpg,PlantDoc-Dataset/train/Tomato leaf late blight/LBleaf2INIA_0.jpg
+test-test,2,False,PlantDoc-Dataset/train/Potato leaf early blight/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-by9j8r.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-BY9J8R.jpg
+test-test,0,False,PlantDoc-Dataset/train/Potato leaf early blight/IMG_9055.JPG.jpg,PlantDoc-Dataset/train/Tomato Septoria leaf spot/caf212ccf4696675469a0beaa9e57213.jpg
+test-test,0,False,PlantDoc-Dataset/train/Potato leaf early blight/early-blight-closeup-NCSU.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/early-blight-closeup-sm.jpg
+test-test,2,False,PlantDoc-Dataset/train/Potato leaf early blight/45035_1.jpg,PlantDoc-Dataset/train/Potato leaf late blight/Late+blight+on+potato.jpg
+test-test,0,False,PlantDoc-Dataset/train/Potato leaf early blight/14321627273_58d893c3e2_potato-plant.jpg,PlantDoc-Dataset/train/Potato leaf late blight/14321627273_58d893c3e2_b.jpg
+test-test,0,False,PlantDoc-Dataset/train/Potato leaf early blight/2OBH_29_Gardening_early_blight.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/Early_Blight_of_Tomato1687.jpg
+test-test,0,False,PlantDoc-Dataset/test/Potato leaf early blight/earlyblightpotato.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/earlyblightpotato.jpg
+test-test,0,True,PlantDoc-Dataset/train/Potato leaf late blight/LB_potato_leaf_topside.jpg,PlantDoc-Dataset/train/Potato leaf late blight/PotatoLateBlight2.jpg
+test-test,0,True,PlantDoc-Dataset/train/Potato leaf late blight/b3a52d4eda0deedc34260c4dee847a5b.jpg,PlantDoc-Dataset/train/Potato leaf late blight/early_blight.jpg
+test-test,0,False,PlantDoc-Dataset/train/Potato leaf late blight/Symptom_potato_late_blight.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/126689-004-D622CD2F.jpg
+test-test,2,True,PlantDoc-Dataset/train/Squash Powdery mildew leaf/squash-plant-identification-squash-powdery-mildew-garden-squash-varieties-pictures.jpg,PlantDoc-Dataset/train/Squash Powdery mildew leaf/squash-powdery-mildew.jpg
+test-test,0,True,PlantDoc-Dataset/train/Squash Powdery mildew leaf/Aug+16+2010+051.jpg,PlantDoc-Dataset/train/Squash Powdery mildew leaf/6c460a55e7e8607e922d98e1416448d4.jpg
+test-test,0,False,PlantDoc-Dataset/train/Tomato leaf bacterial spot/RyBx7MH.jpg,PlantDoc-Dataset/train/Tomato Septoria leaf spot/Tomato%20bacterial%20spot%20closeup-050S.JPG.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato leaf bacterial spot/bacterial-canker3x2400-2ia1kgd.jpg,PlantDoc-Dataset/test/Tomato leaf bacterial spot/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato leaf bacterial spot/BCH%20medium%20thumbnail%20for%20upload%20%2814%29.jpg,PlantDoc-Dataset/train/Tomato leaf bacterial spot/BCH%20small%20thumbnail%20for%20upload%20%2814%29.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato Early blight leaf/Early-bligh_t.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/Early-blight.jpg
+test-test,3,True,PlantDoc-Dataset/train/Tomato Early blight leaf/confused-bacterial-canker-early-blight-zoom.JPG.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/tomato_D2b-Early-blight---RPitblado_zoom.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato Early blight leaf/EBTomato.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/tomatoblight.jpg
+test-test,0,False,PlantDoc-Dataset/train/Tomato Early blight leaf/b54d0e40027ff5e90e8ba7e1e9abf9bd--garden-guide-garden-ideas.jpg,PlantDoc-Dataset/train/Tomato Septoria leaf spot/b54d0e40027ff5e90e8ba7e1e9abf9bd.jpg
+test-test,0,False,PlantDoc-Dataset/train/Tomato Early blight leaf/MPC105550.jpg.rendition.largest.ss.jpg,PlantDoc-Dataset/train/Tomato Septoria leaf spot/MPC105550.jpg.rendition.largest.550.jpg
+test-test,1,True,PlantDoc-Dataset/train/Tomato Early blight leaf/early-blight-pp-labeled_orig.jpg,PlantDoc-Dataset/train/Tomato Early blight leaf/3606630.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato leaf late blight/TomatoLateBlight-3-Underside-2ebj05b-300x225.jpg,PlantDoc-Dataset/train/Tomato leaf late blight/symptoms_of_late_blight.jpg2__0.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato leaf late blight/924977LateBlightLeaf.jpg,PlantDoc-Dataset/train/Tomato leaf late blight/LateBlightLeaf.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato leaf late blight/late_blight1.jpg,PlantDoc-Dataset/test/Tomato leaf late blight/18c.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato leaf late blight/20150619d.jpg,PlantDoc-Dataset/train/Tomato leaf late blight/IMG_5360.jpg
+test-test,0,False,PlantDoc-Dataset/train/Tomato mold leaf/tylc.jpg,PlantDoc-Dataset/train/Tomato leaf yellow virus/tomato-yellow-leaf-curl-disease.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato Septoria leaf spot/5c77186a4ea326e5495c9d03cd89ce16.jpg,PlantDoc-Dataset/train/Tomato Septoria leaf spot/eb56b488e349c2de423ab6afbcc4bd5b.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato Septoria leaf spot/tomatofactsheet.png.png,PlantDoc-Dataset/train/Tomato Septoria leaf spot/Septoria-Tomato.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato Septoria leaf spot/tomato-septoria-5.jpg,PlantDoc-Dataset/train/Tomato Septoria leaf spot/tomato-septoria-5-500x384.jpg
+test-test,0,True,PlantDoc-Dataset/train/Tomato Septoria leaf spot/tomato-septoria-3-500x384.jpg,PlantDoc-Dataset/train/Tomato Septoria leaf spot/tomato-septoria-3.jpg
+test-plantvillage,6,False,PlantDoc-Dataset/train/Corn leaf blight/corn-short-backlit-Xanth-lesions-halos-f2-.jpg,PlantVillage-Dataset/raw/color/Tomato___Tomato_mosaic_virus/f600fd06-c834-4305-83b2-ee1bd08cea49___PSU_CG 2235.JPG
+test-plantvillage,6,False,PlantDoc-Dataset/train/Peach leaf/stock-photo-peach-with-leaf-699537772.jpg,PlantVillage-Dataset/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/00b814ee-cfa9-489a-bed3-c1f927bef05a___YLCV_NREC 0220.JPG
+test-plantvillage,5,False,PlantDoc-Dataset/train/Bell_pepper leaf spot/figure1.jpg,PlantVillage-Dataset/raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/da87ef8d-d7ac-409e-9482-a85173ed8922___RS_GLSp 4454.JPG
+test-plantvillage,6,False,PlantDoc-Dataset/train/Bell_pepper leaf spot/figure1.jpg,PlantVillage-Dataset/raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/c517891d-1411-4f7a-8d34-286ff2a7571f___RS_GLSp 4404.JPG
+test-plantvillage,6,False,PlantDoc-Dataset/train/Bell_pepper leaf spot/figure1.jpg,PlantVillage-Dataset/raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/df225045-fc7e-4207-a8fa-072f0f262b8b___RS_GLSp 4674.JPG
+test-plantvillage,6,False,PlantDoc-Dataset/train/Tomato mold leaf/119B_Tom_Mold.jpg,PlantVillage-Dataset/raw/color/Tomato___Septoria_leaf_spot/43a563e9-03a7-48d7-bf5e-2581319325fd___Keller.St_CG 1906.JPG

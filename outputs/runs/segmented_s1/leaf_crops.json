@@ -1,0 +1,8 @@
+{
+  "n_images": 2001,
+  "n_crops": 6547,
+  "whole_image_acc": 0.2048975512243878,
+  "single_crop_acc": 0.23155643806323506,
+  "crops_averaged_acc": 0.29735132433783107,
+  "all_crops_acc": 0.2309545317675399
+}

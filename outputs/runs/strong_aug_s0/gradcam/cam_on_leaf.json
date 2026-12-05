@@ -1,0 +1,8 @@
+{
+  "run": "strong_aug_s0",
+  "n_images": 1000,
+  "on_leaf_share": 0.6705321947261691,
+  "leaf_area_share": 0.4641529416454082,
+  "peak_on_leaf_rate": 0.985,
+  "accuracy_on_these": 0.991
+}
