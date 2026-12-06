@@ -4,6 +4,8 @@ A model trained on PlantVillage (single leaves, plain background, controlled lig
 is tested on PlantDoc (real field photos). We measure how much accuracy is lost,
 find out why, and compare cheap ways to recover it.
 
+![example images from both datasets](outputs/figures/fig0_datasets.png)
+
 ## Results at a glance
 
 All numbers are field (PlantDoc) accuracy, mean ± std over 3 seeds, ResNet-18,
@@ -62,6 +64,7 @@ scripts/
   leaf_crops.py        Experiment 4: whole photo vs single-leaf crops (PlantDoc boxes)
   check_duplicates.py  perceptual-hash check for near-duplicate images (leakage check)
   plot_results.py      report figures + mean ± std tables -> outputs/figures/
+  plot_dataset_examples.py  example images from both datasets -> outputs/figures/fig0_datasets.png
   run_baseline.sh, run_exp2.sh, run_exp3.sh, run_exp3_lr.sh
                        the exact experiment batches we ran (3 seeds each)
 data/                  datasets and split files (not committed)
