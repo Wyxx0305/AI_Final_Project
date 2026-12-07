@@ -21,8 +21,8 @@ from plantshift.data import read_csv  # noqa: E402
 from plantshift.utils import DATA_ROOT, OUTPUT_ROOT, SPLIT_DIR  # noqa: E402
 
 CLASSES = ["Tomato___Early_blight", "Apple___Apple_scab", "Corn_(maize)___Common_rust_", "Grape___Black_rot"]
-COLUMNS = ["PlantVillage\ncolour", "PlantVillage\ngrayscale", "PlantVillage\nsegmented",
-           "PlantDoc\nfield photo", "PlantDoc\nleaf crop"]
+COLUMNS = ["colour", "grayscale", "segmented", "field photo", "leaf crop"]
+GROUPS = [("PlantVillage (lab, training)", 0, 2), ("PlantDoc (field, test)", 3, 4)]
 
 
 def square(path, size=256):
@@ -52,7 +52,15 @@ def main(seed=0):
                 ax.set_title(COLUMNS[j], fontsize=9)
             if j == 0:
                 ax.set_ylabel(short_name(cls).replace(": ", ":\n"), fontsize=9)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.94), w_pad=0.6)
+    fig.subplots_adjust(wspace=0.08)
+    # group headers over the columns of each dataset, and a divider between the two
+    for name, a, b in GROUPS:
+        left, right = axes[0, a].get_position().x0, axes[0, b].get_position().x1
+        fig.text((left + right) / 2, 0.975, name, ha="center", va="center", fontsize=11, weight="bold")
+        fig.add_artist(plt.Line2D([left, right], [0.955, 0.955], color="black", lw=0.8))
+    x = (axes[0, 2].get_position().x1 + axes[0, 3].get_position().x0) / 2
+    fig.add_artist(plt.Line2D([x, x], [0.01, 0.99], color="gray", lw=1.2, ls="--"))
     out = OUTPUT_ROOT / "figures" / "fig0_datasets.png"
     fig.savefig(out, dpi=150)
     print("wrote", out)
