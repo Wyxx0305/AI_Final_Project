@@ -28,14 +28,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from plantshift import data  # noqa: E402
 from plantshift.classes import CLASS_NAMES  # noqa: E402
 from plantshift.engine import compute_metrics, predict, train_one_epoch  # noqa: E402
-from plantshift.model import build_model, load_checkpoint, save_checkpoint  # noqa: E402
+from plantshift.model import (ARCHS, build_model, head_prefix, load_checkpoint,  # noqa: E402
+                              norm_stats, save_checkpoint)
 from plantshift.utils import OUTPUT_ROOT, get_device, save_json, set_seed  # noqa: E402
 
 
 def parse_args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True, help="run folder name under outputs/runs/")
-    ap.add_argument("--arch", default="resnet18", choices=["resnet18", "resnet50"])
+    ap.add_argument("--arch", default="resnet18", choices=ARCHS)
     ap.add_argument("--variant", default="color", choices=data.PV_VARIANTS,
                     help="which PlantVillage version to train on")
     ap.add_argument("--aug", default="basic", choices=["basic", "strong"])
@@ -73,8 +74,8 @@ def cap_per_class(items, k, seed):
     return kept
 
 
-def evaluate_and_save(model, items, tag, run_dir, device, args):
-    loader = data.make_loader(items, data.eval_transform(), args.batch_size, False, args.workers)
+def evaluate_and_save(model, items, tag, run_dir, device, args, norm):
+    loader = data.make_loader(items, data.eval_transform(norm=norm), args.batch_size, False, args.workers)
     y_true, y_pred, probs = predict(model, loader, device)
     metrics = compute_metrics(y_true, y_pred)
     save_json(metrics, run_dir / f"metrics_{tag}.json")
@@ -107,8 +108,6 @@ def main():
         if args.max_per_class:
             train_items = cap_per_class(train_items, args.max_per_class, args.seed)
     print(f"train images: {len(train_items)}")
-    train_loader = data.make_loader(train_items, data.train_transform(args.aug),
-                                    args.batch_size, True, args.workers)
 
     # ----- model -----
     if args.init:
@@ -119,7 +118,13 @@ def main():
         arch = args.arch
     if args.freeze_backbone:
         for name, p in model.named_parameters():
-            p.requires_grad = name.startswith("fc.")
+            p.requires_grad = name.startswith(head_prefix(arch))
+    # Inputs are normalised with the statistics the backbone was pre-trained with.
+    # (Built after the model now, because the model decides them; building a
+    # DataLoader draws no random numbers, so ResNet-18 runs are unaffected.)
+    norm = norm_stats(arch)
+    train_loader = data.make_loader(train_items, data.train_transform(args.aug, norm=norm),
+                                    args.batch_size, True, args.workers)
     params = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(params, lr=args.lr, weight_decay=args.weight_decay)
     # Linear warm-up for the first 10% of steps, then cosine decay to 0.
@@ -142,7 +147,7 @@ def main():
         log = {"epoch": epoch, **train_one_epoch(model, train_loader, optimizer, scheduler, device, epoch,
                                                     writer=writer, bn_eval=args.bn_eval)}
         if val_items:
-            val_loader = data.make_loader(val_items, data.eval_transform(), args.batch_size, False, args.workers)
+            val_loader = data.make_loader(val_items, data.eval_transform(norm=norm), args.batch_size, False, args.workers)
             y, p, _ = predict(model, val_loader, device)
             log["val_acc"] = float((y == p).mean())
             if log["val_acc"] > best_val:
@@ -164,9 +169,10 @@ def main():
     model, _ = load_checkpoint(run_dir / "model.pt", device)
     results = {
         "plantvillage_test": evaluate_and_save(
-            model, data.plantvillage_items("test", args.variant, pv_split_file(args)), "plantvillage_test", run_dir, device, args),
+            model, data.plantvillage_items("test", args.variant, pv_split_file(args)), "plantvillage_test", run_dir, device,
+            args, norm),
         "plantdoc_test": evaluate_and_save(
-            model, data.plantdoc_items("test"), "plantdoc_test", run_dir, device, args),
+            model, data.plantdoc_items("test"), "plantdoc_test", run_dir, device, args, norm),
     }
     summary = {k: {"accuracy": v["accuracy"], "macro_f1": v["macro_f1"]} for k, v in results.items()}
     save_json({"name": args.name, "classes": CLASS_NAMES, **summary}, run_dir / "summary.json")

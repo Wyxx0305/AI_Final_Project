@@ -13,11 +13,18 @@ def train_one_epoch(model, loader, optimizer, scheduler, device, epoch, log_ever
                     bn_eval=False):
     """writer: optional TensorBoard SummaryWriter; per-batch loss/acc/lr are logged to it.
     bn_eval: keep BatchNorm layers in eval mode, so their running statistics do not
-    adapt to the training data (a true linear probe when the backbone is frozen)."""
+    adapt to the training data (a true linear probe when the backbone is frozen).
+    Every module with no trainable parameter (the frozen backbone, and parameter-free
+    layers such as dropout / stochastic depth) is put in eval mode too. For ResNet this
+    is the same as the BatchNorm rule; for ConvNeXt / ViT it also switches off their
+    stochastic depth and dropout, so the frozen backbone is a fixed feature extractor."""
     model.train()
     if bn_eval:
         for m in model.modules():
             if isinstance(m, nn.BatchNorm2d):
+                m.eval()
+        for name, m in model.named_modules():
+            if name and not any(p.requires_grad for p in m.parameters()):
                 m.eval()
     criterion = nn.CrossEntropyLoss()
     total_loss, correct, seen = 0.0, 0, 0

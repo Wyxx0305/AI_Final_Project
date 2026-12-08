@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from plantshift import data  # noqa: E402
 from plantshift.classes import CLASS_NAMES, short_name  # noqa: E402
 from plantshift.engine import compute_metrics, predict  # noqa: E402
-from plantshift.model import load_checkpoint  # noqa: E402
+from plantshift.model import load_checkpoint, norm_stats  # noqa: E402
 from plantshift.utils import OUTPUT_ROOT, get_device, save_json  # noqa: E402
 
 
@@ -63,11 +63,13 @@ def main():
 
     device = get_device()
     run_dir = OUTPUT_ROOT / "runs" / args.run
-    model, _ = load_checkpoint(run_dir / "model.pt", device)
+    model, ckpt = load_checkpoint(run_dir / "model.pt", device)
+    norm = norm_stats(ckpt["arch"])
 
     for test_set in args.sets:
         items = items_for(test_set)
-        loader = data.make_loader(items, data.eval_transform(grayscale=test_set == "plantdoc_gray"), args.batch_size, False, args.workers)
+        loader = data.make_loader(items, data.eval_transform(grayscale=test_set == "plantdoc_gray", norm=norm),
+                                  args.batch_size, False, args.workers)
         y_true, y_pred, _ = predict(model, loader, device)
         m = compute_metrics(y_true, y_pred)
         save_json(m, run_dir / f"eval_{test_set}.json")

@@ -32,7 +32,7 @@ from check_duplicates import hamming, hash_all  # noqa: E402
 from plantshift import data  # noqa: E402
 from plantshift.classes import CLASS_TO_IDX, PLANTDOC_TO_PLANTVILLAGE  # noqa: E402
 from plantshift.engine import predict  # noqa: E402
-from plantshift.model import load_checkpoint  # noqa: E402
+from plantshift.model import load_checkpoint, norm_stats  # noqa: E402
 from plantshift.utils import DATA_ROOT, OUTPUT_ROOT, SPLIT_DIR, get_device, save_json  # noqa: E402
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True
@@ -132,7 +132,6 @@ def prepare(args):
 def evaluate(args):
     rows = data.read_csv(CROP_CSV)
     device = get_device()
-    tf = data.eval_transform()
     crop_items = [(r["crop_path"], int(r["label"])) for r in rows]
 
     # Whole images with a single disease class, so the image has one true label.
@@ -144,7 +143,8 @@ def evaluate(args):
 
     results = {}
     for run in args.runs:
-        model, _ = load_checkpoint(OUTPUT_ROOT / "runs" / run / "model.pt", device)
+        model, ckpt = load_checkpoint(OUTPUT_ROOT / "runs" / run / "model.pt", device)
+        tf = data.eval_transform(norm=norm_stats(ckpt["arch"]))
         yc, pc, probs_c = predict(model, data.make_loader(crop_items, tf, 64, False, args.workers), device)
         yw, pw, _ = predict(model, data.make_loader(whole_items, tf, 64, False, args.workers), device)
 
@@ -191,7 +191,7 @@ def evaluate(args):
         save_json(res, OUTPUT_ROOT / "runs" / run / "leaf_crops.json")
         print(f"{run:32s} whole {res['whole_image_acc']:.3f} | one crop {res['single_crop_acc']:.3f} | "
               f"crops averaged {res['crops_averaged_acc']:.3f}  (images {res['n_images']}, crops {res['n_crops']})")
-    save_json(results, OUTPUT_ROOT / "leaf_crops_summary.json")
+    save_json(results, OUTPUT_ROOT / args.summary)
 
 
 def main():
@@ -202,6 +202,9 @@ def main():
     e = sub.add_parser("evaluate")
     e.add_argument("--runs", nargs="+", required=True)
     e.add_argument("--workers", type=int, default=8)
+    e.add_argument("--summary", default="leaf_crops_summary.json",
+                   help="file under outputs/ for the combined results (it is overwritten, "
+                        "so give other runs their own file)")
     args = ap.parse_args()
     prepare(args) if args.cmd == "prepare" else evaluate(args)
 

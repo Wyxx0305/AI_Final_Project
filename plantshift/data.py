@@ -32,20 +32,21 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def eval_transform(grayscale: bool = False):
+def eval_transform(grayscale: bool = False, norm=(IMAGENET_MEAN, IMAGENET_STD)):
     # Squash to 224x224 instead of center-cropping: field photos are not
     # square and a center crop can cut away the diseased leaf.
     # grayscale=True turns field photos gray (3 equal channels, like the
     # PlantVillage grayscale copies) for testing the grayscale-trained model.
+    # norm: (mean, std) of the backbone's pre-training (model.norm_stats).
     return T.Compose([
         *([T.Grayscale(num_output_channels=3)] if grayscale else []),
         T.Resize((IMG_SIZE, IMG_SIZE)),
         T.ToTensor(),
-        T.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+        T.Normalize(*norm),
     ])
 
 
-def train_transform(aug: str = "basic"):
+def train_transform(aug: str = "basic", norm=(IMAGENET_MEAN, IMAGENET_STD)):
     if aug == "basic":
         ops = [
             T.RandomResizedCrop(IMG_SIZE, scale=(0.8, 1.0)),
@@ -65,7 +66,7 @@ def train_transform(aug: str = "basic"):
         ]
     else:
         raise ValueError(f"unknown aug: {aug}")
-    return T.Compose(ops + [T.ToTensor(), T.Normalize(IMAGENET_MEAN, IMAGENET_STD)])
+    return T.Compose(ops + [T.ToTensor(), T.Normalize(*norm)])
 
 
 class ImageListDataset(Dataset):
