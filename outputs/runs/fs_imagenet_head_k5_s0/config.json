@@ -1,0 +1,20 @@
+{
+  "name": "fs_imagenet_head_k5_s0",
+  "arch": "resnet18",
+  "variant": "color",
+  "aug": "basic",
+  "init": null,
+  "fewshot": 5,
+  "freeze_backbone": true,
+  "bn_eval": false,
+  "pv_split": "image",
+  "epochs": 30,
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "seed": 0,
+  "workers": 8,
+  "max_per_class": null,
+  "device": "cuda",
+  "n_train": 135
+}

@@ -4,5 +4,9 @@
   "whole_image_acc": 0.17691154422788605,
   "single_crop_acc": 0.21093630670536123,
   "crops_averaged_acc": 0.24887556221889057,
-  "all_crops_acc": 0.20957542908762422
+  "all_crops_acc": 0.20957542908762422,
+  "single_crop_acc_per_photo": 0.24465947026486756,
+  "n_one_box_images": 905,
+  "one_box_whole_acc": 0.24972375690607734,
+  "one_box_crop_acc": 0.29171270718232045
 }

@@ -34,8 +34,8 @@
 
 | Model | Whole photo | One leaf crop | All crops averaged |
 |---|---|---|---|
-| PV colour (baseline) | 18.6 ± 1.0 | 21.1 ± 0.8 | 25.4 ± 0.9 |
-| PV segmented | 19.6 ± 1.4 | 23.0 ± 0.1 | 29.2 ± 0.7 |
-| PV colour + strong aug. | 19.7 ± 0.2 | 28.6 ± 1.2 | 32.3 ± 1.3 |
-| PV baseline + 20 field img/class | 51.2 ± 0.5 | 42.7 ± 0.5 | 52.5 ± 0.6 |
-| ImageNet + 20 field img/class | 53.2 ± 1.1 | 40.0 ± 0.2 | 51.2 ± 1.0 |
+| PV colour (baseline) | 18.6 ± 1.0 | 24.9 ± 0.8 | 25.4 ± 0.9 |
+| PV segmented | 19.6 ± 1.4 | 27.8 ± 0.5 | 29.2 ± 0.7 |
+| PV colour + strong aug. | 19.7 ± 0.2 | 30.3 ± 0.9 | 32.3 ± 1.3 |
+| PV baseline + 20 field img/class | 51.2 ± 0.5 | 47.8 ± 0.5 | 52.5 ± 0.6 |
+| ImageNet + 20 field img/class | 53.2 ± 1.1 | 46.7 ± 1.1 | 51.2 ± 1.0 |
