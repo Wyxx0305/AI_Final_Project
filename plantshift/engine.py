@@ -9,9 +9,16 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from .classes import NUM_CLASSES
 
 
-def train_one_epoch(model, loader, optimizer, scheduler, device, epoch, log_every=50, writer=None):
-    """writer: optional TensorBoard SummaryWriter; per-batch loss/acc/lr are logged to it."""
+def train_one_epoch(model, loader, optimizer, scheduler, device, epoch, log_every=50, writer=None,
+                    bn_eval=False):
+    """writer: optional TensorBoard SummaryWriter; per-batch loss/acc/lr are logged to it.
+    bn_eval: keep BatchNorm layers in eval mode, so their running statistics do not
+    adapt to the training data (a true linear probe when the backbone is frozen)."""
     model.train()
+    if bn_eval:
+        for m in model.modules():
+            if isinstance(m, nn.BatchNorm2d):
+                m.eval()
     criterion = nn.CrossEntropyLoss()
     total_loss, correct, seen = 0.0, 0, 0
     start = time.time()

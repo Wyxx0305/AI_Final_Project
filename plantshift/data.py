@@ -32,10 +32,13 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def eval_transform():
+def eval_transform(grayscale: bool = False):
     # Squash to 224x224 instead of center-cropping: field photos are not
     # square and a center crop can cut away the diseased leaf.
+    # grayscale=True turns field photos gray (3 equal channels, like the
+    # PlantVillage grayscale copies) for testing the grayscale-trained model.
     return T.Compose([
+        *([T.Grayscale(num_output_channels=3)] if grayscale else []),
         T.Resize((IMG_SIZE, IMG_SIZE)),
         T.ToTensor(),
         T.Normalize(IMAGENET_MEAN, IMAGENET_STD),
@@ -85,9 +88,11 @@ class ImageListDataset(Dataset):
         return [label for _, label in self.items]
 
 
-def plantvillage_items(split: str, variant: str = "color"):
+def plantvillage_items(split: str, variant: str = "color", split_file: str = "plantvillage.csv"):
+    """split_file="plantvillage_leaf.csv" uses the split where all photos of one
+    physical leaf share a split (scripts/prepare_leaf_split.py)."""
     assert variant in PV_VARIANTS, variant
-    rows = read_csv(SPLIT_DIR / "plantvillage.csv")
+    rows = read_csv(SPLIT_DIR / split_file)
     return [(r[f"path_{variant}"], int(r["label"])) for r in rows
             if r["split"] == split and r[f"path_{variant}"]]
 

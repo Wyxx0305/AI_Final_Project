@@ -157,11 +157,21 @@ def evaluate(args):
                 by_img[p].append(i)
         whole_pred = dict(zip([p for p, _ in whole_items], pw))
         crop_correct, avg_correct, whole_correct = [], [], []
+        per_photo = []  # one row per photo, for photo-level (paired) statistics
         for p, idx in by_img.items():
             label = whole[p]
             whole_correct.append(whole_pred[p] == label)
             crop_correct.extend(pc[i] == label for i in idx)
             avg_correct.append(probs_c[idx].mean(0).argmax() == label)
+            per_photo.append({"image_path": p, "label": label, "n_crops": len(idx),
+                              "whole_correct": int(whole_correct[-1]),
+                              "crop_frac_correct": round(float(np.mean([pc[i] == label for i in idx])), 4),
+                              "avg_correct": int(avg_correct[-1])})
+        with open(OUTPUT_ROOT / "runs" / run / "leaf_crops_per_photo.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(per_photo[0]))
+            w.writeheader()
+            w.writerows(per_photo)
+        one_box = [r for r in per_photo if r["n_crops"] == 1]
 
         res = {
             "n_images": len(by_img),
@@ -170,6 +180,12 @@ def evaluate(args):
             "single_crop_acc": float(np.mean(crop_correct)),
             "crops_averaged_acc": float(np.mean(avg_correct)),
             "all_crops_acc": float(np.mean(yc == pc)),
+            # Every photo counts once (single_crop_acc gives photos with many boxes more weight).
+            "single_crop_acc_per_photo": float(np.mean([r["crop_frac_correct"] for r in per_photo])),
+            # Photos with exactly one box: whole photo vs its one crop, nothing else differs.
+            "n_one_box_images": len(one_box),
+            "one_box_whole_acc": float(np.mean([r["whole_correct"] for r in one_box])),
+            "one_box_crop_acc": float(np.mean([r["crop_frac_correct"] for r in one_box])),
         }
         results[run] = res
         save_json(res, OUTPUT_ROOT / "runs" / run / "leaf_crops.json")

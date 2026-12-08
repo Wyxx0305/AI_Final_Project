@@ -22,16 +22,18 @@ images (52% -> 91%).
 
 ![train vs test condition](outputs/figures/fig2_cross_test.png)
 
-**3. Framing is a minor cause.** On the same photos, cutting out single leaves
-raises the baseline only from 18.6% to 21.1%: field leaves themselves look
-different. With framing matched, strong augmentation does help (28.6%, 32.3%
-when all leaf crops of a photo are averaged).
+**3. Framing is a partial cause.** On the same photos, cutting out single leaves
+raises the baseline from 18.6% to 24.9% (every photo counted once), but most of
+the gap remains: field leaves themselves look different. With framing matched,
+strong augmentation does help (30.3%, 32.3% when all leaf crops of a photo are
+averaged).
 
 ![whole photo vs leaf crops](outputs/figures/fig4_leaf_crops.png)
 
 **4. A few real field images help most.** 5 labelled field images per class give
-36–38%, 20 give 51–53% (all layers fine-tuned). PlantVillage pre-training beats
-ImageNet-only only at 5 images per class; from 10 on they are equal.
+35–38%, 20 give 51–53% (all layers fine-tuned). PlantVillage pre-training beats
+ImageNet-only only at 5 images per class; at 20 ImageNet is slightly better, and
+with the backbone frozen (linear probe) ImageNet features are clearly better.
 
 ![few-shot fine-tuning](outputs/figures/fig3_fewshot.png)
 
@@ -39,6 +41,14 @@ ImageNet-only only at 5 images per class; from 10 on they are equal.
 search found 20 near-duplicate test images, and dropping them changes no result
 by more than 0.13 points. The PlantVillage vs ImageNet comparison uses the same
 learning rate (`run_exp3_lr.sh`).
+
+**Extra checks** (`run_extra_checks.sh`, `paired_stats.py`):
+- PlantVillage split by physical leaf (`prepare_leaf_split.py`): lab 99.4%, field 17.4%, so
+  the image-level split does not explain the gap.
+- Grayscale model on grayscale field photos: 14.1% (7.8% on colour photos).
+- Last layer only with BatchNorm statistics fixed (`--bn-eval`), from PlantVillage and ImageNet.
+- Grad-CAM for all seeds, with a centre-blob control (`centre_prior_on_leaf_share`).
+- Paired bootstrap intervals, per-class and species-only accuracy: [outputs/paired_stats.md](outputs/paired_stats.md).
 
 **Where to find more**
 - Grad-CAM heatmaps: `outputs/runs/<run>/gradcam/` (e.g. [baseline, field photos](outputs/runs/baseline_color_s0/gradcam/plantdoc_examples.png))
@@ -65,7 +75,9 @@ scripts/
   check_duplicates.py  perceptual-hash check for near-duplicate images (leakage check)
   plot_results.py      report figures + mean ± std tables -> outputs/figures/
   plot_dataset_examples.py  example images from both datasets -> outputs/figures/fig0_datasets.png
-  run_baseline.sh, run_exp2.sh, run_exp3.sh, run_exp3_lr.sh
+  prepare_leaf_split.py  PlantVillage split by physical leaf -> data/splits/plantvillage_leaf.csv
+  paired_stats.py      paired bootstrap comparisons, per-class accuracy (saved predictions only)
+  run_baseline.sh, run_exp2.sh, run_exp3.sh, run_exp3_lr.sh, run_extra_checks.sh
                        the exact experiment batches we ran (3 seeds each)
 data/                  datasets and split files (not committed)
 outputs/runs/<name>/   config, training history, model, metrics, predictions per run

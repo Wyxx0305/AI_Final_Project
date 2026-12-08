@@ -42,6 +42,10 @@ def parse_args():
     ap.add_argument("--init", type=Path, help="start from this checkpoint instead of ImageNet")
     ap.add_argument("--fewshot", type=int, help="train on k PlantDoc images per class instead")
     ap.add_argument("--freeze-backbone", action="store_true", help="only train the last layer")
+    ap.add_argument("--bn-eval", action="store_true",
+                    help="keep BatchNorm statistics fixed while training (with --freeze-backbone: linear probe)")
+    ap.add_argument("--pv-split", default="image", choices=["image", "leaf"],
+                    help="PlantVillage split: by image (default) or by physical leaf")
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--lr", type=float, default=3e-4)
@@ -51,6 +55,10 @@ def parse_args():
     ap.add_argument("--max-per-class", type=int,
                     help="cap PlantVillage training images per class (quick tests)")
     return ap.parse_args()
+
+
+def pv_split_file(args):
+    return "plantvillage_leaf.csv" if args.pv_split == "leaf" else "plantvillage.csv"
 
 
 def cap_per_class(items, k, seed):
@@ -94,8 +102,8 @@ def main():
         train_items = data.plantdoc_items("fewshot", shots=args.fewshot, seed=args.seed)
         val_items = None  # too little field data for a validation set: fixed epochs
     else:
-        train_items = data.plantvillage_items("train", args.variant)
-        val_items = data.plantvillage_items("val", args.variant)
+        train_items = data.plantvillage_items("train", args.variant, pv_split_file(args))
+        val_items = data.plantvillage_items("val", args.variant, pv_split_file(args))
         if args.max_per_class:
             train_items = cap_per_class(train_items, args.max_per_class, args.seed)
     print(f"train images: {len(train_items)}")
@@ -132,7 +140,7 @@ def main():
     for epoch in range(1, args.epochs + 1):
         t0 = time.time()
         log = {"epoch": epoch, **train_one_epoch(model, train_loader, optimizer, scheduler, device, epoch,
-                                                    writer=writer)}
+                                                    writer=writer, bn_eval=args.bn_eval)}
         if val_items:
             val_loader = data.make_loader(val_items, data.eval_transform(), args.batch_size, False, args.workers)
             y, p, _ = predict(model, val_loader, device)
@@ -156,7 +164,7 @@ def main():
     model, _ = load_checkpoint(run_dir / "model.pt", device)
     results = {
         "plantvillage_test": evaluate_and_save(
-            model, data.plantvillage_items("test", args.variant), "plantvillage_test", run_dir, device, args),
+            model, data.plantvillage_items("test", args.variant, pv_split_file(args)), "plantvillage_test", run_dir, device, args),
         "plantdoc_test": evaluate_and_save(
             model, data.plantdoc_items("test"), "plantdoc_test", run_dir, device, args),
     }

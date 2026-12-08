@@ -145,10 +145,15 @@ def main():
     # Fresh RNG so every run is scored on exactly the same images.
     score_rows = random.Random(args.seed).sample(pv_rows, min(args.n_score, len(pv_rows)))
     heat, p, _ = run_cam(cam, [r["path_color"] for r in score_rows], device)
-    on_leaf, leaf_area, peak_on_leaf = [], [], []
+    # Control: a fixed Gaussian blob in the image centre. If the model's maps score
+    # no higher than this, "on the leaf" may just mean "in the middle".
+    yy, xx = np.mgrid[0:heat.shape[1], 0:heat.shape[2]] / (heat.shape[1] - 1) - 0.5
+    centre = np.exp(-(xx ** 2 + yy ** 2) / (2 * 0.2 ** 2))
+    on_leaf, leaf_area, peak_on_leaf, centre_on_leaf = [], [], [], []
     for h, r in zip(heat, score_rows):
         m = leaf_mask(r["path_segmented"])
         on_leaf.append(float((h * m).sum() / (h.sum() + 1e-8)))
+        centre_on_leaf.append(float((centre * m).sum() / centre.sum()))
         leaf_area.append(float(m.mean()))
         peak_on_leaf.append(bool(m.flat[h.argmax()]))
     result = {
@@ -157,6 +162,7 @@ def main():
         "on_leaf_share": float(np.mean(on_leaf)),
         "leaf_area_share": float(np.mean(leaf_area)),
         "peak_on_leaf_rate": float(np.mean(peak_on_leaf)),
+        "centre_prior_on_leaf_share": float(np.mean(centre_on_leaf)),
         "accuracy_on_these": float(np.mean(p == np.array([int(r["label"]) for r in score_rows]))),
     }
     save_json(result, out_dir / "cam_on_leaf.json")

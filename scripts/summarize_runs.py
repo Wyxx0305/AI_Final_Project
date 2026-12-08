@@ -19,9 +19,11 @@ def main():
         lab, field = s["plantvillage_test"], s["plantdoc_test"]
         rows.append({
             "run": run_dir.name,
-            "train_data": f"PlantDoc {cfg['fewshot']}-shot" if cfg.get("fewshot") else f"PV {cfg['variant']}",
+            "train_data": (f"PlantDoc {cfg['fewshot']}-shot" if cfg.get("fewshot") else
+                           f"PV {cfg['variant']}" + (" (leaf split)" if cfg.get("pv_split") == "leaf" else "")),
             "init": Path(cfg["init"]).parent.name if cfg.get("init") else "imagenet",
-            "finetune": ("head" if cfg.get("freeze_backbone") else "full") if cfg.get("fewshot") else "",
+            "finetune": (("head" if cfg.get("freeze_backbone") else "full") + (", BN fixed" if cfg.get("bn_eval") else "")
+                         if cfg.get("fewshot") else ""),
             "aug": cfg["aug"],
             "seed": cfg["seed"],
             "lab_acc": round(lab["accuracy"], 4),

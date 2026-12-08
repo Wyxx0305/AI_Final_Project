@@ -2,6 +2,7 @@
 
 Test sets:
   plantdoc                 field images (PlantDoc held-out test split)
+  plantdoc_gray            the same field images converted to grayscale
   pv_color / pv_grayscale / pv_segmented
                            PlantVillage test split in that version
 
@@ -27,7 +28,7 @@ from plantshift.utils import OUTPUT_ROOT, get_device, save_json  # noqa: E402
 
 
 def items_for(test_set):
-    if test_set == "plantdoc":
+    if test_set in ("plantdoc", "plantdoc_gray"):
         return data.plantdoc_items("test")
     variant = test_set.removeprefix("pv_")
     return data.plantvillage_items("test", variant)
@@ -55,7 +56,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True, help="run name under outputs/runs/")
     ap.add_argument("--sets", nargs="+", default=["plantdoc"],
-                    choices=["plantdoc", "pv_color", "pv_grayscale", "pv_segmented"])
+                    choices=["plantdoc", "plantdoc_gray", "pv_color", "pv_grayscale", "pv_segmented"])
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
@@ -66,7 +67,7 @@ def main():
 
     for test_set in args.sets:
         items = items_for(test_set)
-        loader = data.make_loader(items, data.eval_transform(), args.batch_size, False, args.workers)
+        loader = data.make_loader(items, data.eval_transform(grayscale=test_set == "plantdoc_gray"), args.batch_size, False, args.workers)
         y_true, y_pred, _ = predict(model, loader, device)
         m = compute_metrics(y_true, y_pred)
         save_json(m, run_dir / f"eval_{test_set}.json")

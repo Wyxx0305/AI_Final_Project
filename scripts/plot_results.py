@@ -61,7 +61,7 @@ def collect():
         g["field_f1"].append(s["plantdoc_test"]["macro_f1"])
         if (run_dir / "leaf_crops.json").exists():
             lc = load_json(run_dir / "leaf_crops.json")
-            for key in ("whole_image_acc", "single_crop_acc", "crops_averaged_acc"):
+            for key in ("whole_image_acc", "single_crop_acc_per_photo", "crops_averaged_acc"):
                 g[key].append(lc[key])
         for key, _ in TEST_SETS:
             f = run_dir / f"eval_{key}.json"
@@ -209,7 +209,7 @@ def fig_crops(groups, lines):
     if not models:
         print("no leaf-crop results yet, skipping fig4")
         return
-    metrics = [("whole_image_acc", "Whole photo"), ("single_crop_acc", "One leaf crop"),
+    metrics = [("whole_image_acc", "Whole photo"), ("single_crop_acc_per_photo", "One leaf crop"),
                ("crops_averaged_acc", "All leaf crops averaged")]
     x = np.arange(len(models))
     w = 0.27
@@ -226,7 +226,7 @@ def fig_crops(groups, lines):
     ax.set_xticks(x, [lab for _, lab in models], fontsize=8)
     ax.set_ylabel("Field accuracy (%)")
     ax.set_ylim(0, 68)
-    ax.set_title("Cutting out single leaves helps lab-trained models only a little", color=TEXT, loc="left")
+    ax.set_title("Cutting out single leaves helps, but most of the gap remains", color=TEXT, loc="left")
     ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, 0.92))
     style(ax)
     fig.tight_layout()
