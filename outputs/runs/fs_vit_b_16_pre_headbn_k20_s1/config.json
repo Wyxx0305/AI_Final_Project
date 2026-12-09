@@ -1,0 +1,20 @@
+{
+  "name": "fs_vit_b_16_pre_headbn_k20_s1",
+  "arch": "vit_b_16",
+  "variant": "color",
+  "aug": "basic",
+  "init": null,
+  "fewshot": 20,
+  "freeze_backbone": true,
+  "bn_eval": true,
+  "pv_split": "image",
+  "epochs": 30,
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "seed": 1,
+  "workers": 16,
+  "max_per_class": null,
+  "device": "cuda",
+  "n_train": 540
+}

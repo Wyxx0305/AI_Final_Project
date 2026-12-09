@@ -1,0 +1,20 @@
+{
+  "name": "pvprobe_resnet18_s0",
+  "arch": "resnet18",
+  "variant": "color",
+  "aug": "basic",
+  "init": null,
+  "fewshot": null,
+  "freeze_backbone": true,
+  "bn_eval": true,
+  "pv_split": "image",
+  "epochs": 3,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "seed": 0,
+  "workers": 16,
+  "max_per_class": null,
+  "device": "cuda",
+  "n_train": 29484
+}
