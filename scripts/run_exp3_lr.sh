@@ -5,7 +5,7 @@
 # "PlantVillage pre-training vs ImageNet only" uses the same learning rate.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-.venv/bin/python}
+PY=${PY:-python}
 
 for seed in 0 1 2; do
   for k in 5 10 20; do

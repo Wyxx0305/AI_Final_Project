@@ -7,7 +7,7 @@
 # Every run is tested on the same held-out PlantDoc test set (2024 images).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-.venv/bin/python}
+PY=${PY:-python}
 EPOCHS=30
 
 ft() {  # ft <name> <args...>

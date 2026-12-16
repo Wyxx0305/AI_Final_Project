@@ -6,7 +6,7 @@
 # 3 seeds each; every model is also evaluated on all PlantVillage versions and PlantDoc.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-.venv/bin/python}
+PY=${PY:-python}
 SETS="pv_color pv_segmented pv_grayscale plantdoc"
 
 run() {  # run <name> <extra train args...>

@@ -2,7 +2,7 @@
 # Experiment 1: baseline ResNet-18 on PlantVillage colour images, 3 seeds.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-.venv/bin/python}
+PY=${PY:-python}
 for seed in 0 1 2; do
   $PY scripts/train.py --name baseline_color_s$seed --variant color --seed $seed \
       --epochs 3 --batch-size 64 --workers 8

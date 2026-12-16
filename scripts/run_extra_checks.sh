@@ -8,7 +8,7 @@
 #   5. Grad-CAM for all seeds, with a centre-blob control
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-.venv/bin/python}
+PY=${PY:-python}
 
 ft() {  # ft <name> <args...>
   $PY scripts/train.py --name "$1" --epochs 30 --batch-size 32 --workers 8 "${@:2}"
